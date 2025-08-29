@@ -1,12 +1,12 @@
-// lib/validations.ts
+
 import { z } from "zod";
-// Kita membuat sebuah 'skema' atau cetakan aturan untuk form kita.
+
 export const waitlistSchema = z.object({
-  // Untuk field 'email':
+  nama: z.string().min(5, {message: "⚠️ Minimal 5 characters"}),
   email: z
-    .string() // Harus berupa string
-    .min(8, { message: "⚠️ Email tidak boleh kosong." }) // Aturan 1: Tidak boleh kosong
-    .email({ message: "⚠️ Format email tidak valid." }), // Aturan 2: Harus format email
+    .string() 
+    .min(8, { message: "⚠️ Email tidak boleh kosong." }) 
+    .email({ message: "⚠️ Format email tidak valid." }), 
   terms: z.boolean().refine((val) => val === true, {
     message: "⚠️ Anda harus Menyetujui Term and Services",
   }),
